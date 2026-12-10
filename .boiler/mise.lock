@@ -52,7 +52,7 @@ url_api = "https://api.github.com/repos/casey/just/releases/assets/643131303"
 [[tools.node]]
 version = "26.15.0"
 backend = "core:node"
-specifiers = ["26"]
+specifiers = ["26.15.0"]
 
 [tools.node."platforms.linux-arm64"]
 checksum = "sha256:7fee839b2ac4e5f1ed4cf56c2e484b317e9ca8e06b7829fa10ba465a98251e67"
