@@ -44,21 +44,22 @@ Six source files in `src/`, each with a single responsibility:
 
 ## Build & Tooling
 
-| Command          | Purpose                                        |
-| ---------------- | ---------------------------------------------- |
-| `npm run dev`    | Watch mode with inline sourcemaps              |
-| `npm run build`  | Type-check (`tsc -noEmit`) + production bundle |
-| `just tidy`      | Auto-format + lint fix                         |
-| `just check`     | Format + lint checks (no fix)                  |
-| `just preflight` | build + format check + lint                    |
-| `just release`   | preflight + repo-guard + version bump + push   |
-| `just clean`     | Remove build artifacts                         |
-| `just clobber`   | clean + remove data.json + remove node_modules |
+| Command          | Purpose                                          |
+| ---------------- | ------------------------------------------------ |
+| `npm run dev`    | Watch mode with inline sourcemaps                |
+| `npm run build`  | Type-check (`tsc -noEmit`) + production bundle   |
+| `just tidy`      | Auto-format + lint fix                           |
+| `just check`     | Format + lint checks (no fix)                    |
+| `just preflight` | build + format check + lint                      |
+| `just smoke`     | build + format + lint, no install (CI runs this) |
+| `just release`   | preflight + repo-guard + version bump + push     |
+| `just clean`     | Remove build artifacts                           |
+| `just clobber`   | clean + remove data.json + remove node_modules   |
 
 - **Bundler**: esbuild targeting ES2018, CommonJS output to `main.js`
 - **Externals**: obsidian, electron, @codemirror/\*, @lezer/\*, builtin-modules
 - **Pre-commit hooks**: husky + lint-staged runs prettier --check and eslint
-- **No unit tests**: `npm test` runs the build as validation; testing is manual
+- **No unit tests**: there is no `npm test` script; `just smoke` (type-check, bundle, format, lint) is the whole automated check, and testing is manual
 
 ### Versioning
 
