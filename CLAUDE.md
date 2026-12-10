@@ -51,7 +51,7 @@ Six source files in `src/`, each with a single responsibility:
 | `just tidy`      | Auto-format + lint fix                           |
 | `just check`     | Format + lint checks (no fix)                    |
 | `just preflight` | build + format check + lint                      |
-| `just smoke`     | format + lint + build, no install (CI runs this) |
+| `just smoke`     | build + format + lint, no install (CI runs this) |
 | `just release`   | preflight + repo-guard + version bump + push     |
 | `just clean`     | Remove build artifacts                           |
 | `just clobber`   | clean + remove data.json + remove node_modules   |
@@ -59,7 +59,7 @@ Six source files in `src/`, each with a single responsibility:
 - **Bundler**: esbuild targeting ES2018, CommonJS output to `main.js`
 - **Externals**: obsidian, electron, @codemirror/\*, @lezer/\*, builtin-modules
 - **Pre-commit hooks**: husky + lint-staged runs prettier --check and eslint
-- **No unit tests**: there is no `npm test` script; `just smoke` (format, lint, type-check, bundle) is the whole automated check, and testing is manual
+- **No unit tests**: there is no `npm test` script; `just smoke` (type-check, bundle, format, lint) is the whole automated check, and testing is manual
 
 ### Versioning
 

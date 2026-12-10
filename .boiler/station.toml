@@ -29,5 +29,5 @@ description = "prettier and eslint, changing nothing"
 run = "just check"
 
 [tasks.smoke]
-description = "The whole smoke check in one command (format, lint, type-check, bundle); run this while iterating"
+description = "The whole smoke check in one command (type-check, bundle, format, lint); run this while iterating"
 run = "just smoke"
