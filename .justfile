@@ -20,6 +20,10 @@ check:
 # full preflight: build + check
 preflight: build check
 
+# fast smoke check: format, lint, type-check, bundle (no install)
+smoke: check
+	npm run build
+
 # build the plugin
 build: setup
 	npm run build
